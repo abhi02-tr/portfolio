@@ -1,46 +1,34 @@
 import React from 'react';
-import { ScrollReveal } from '../ui/ScrollReveal';
 
-const CORE_STACK = [
-  { name: 'Node.js', role: 'Runtime Core' },
-  { name: 'Express.js', role: 'REST APIs' },
-  { name: 'PostgreSQL', role: 'Relational DB' },
-  { name: 'Supabase & Drizzle', role: 'Data Layer' },
-  { name: 'React & TypeScript', role: 'Frontend UI' },
-  { name: 'Stripe API', role: 'Billing & Payments' },
-  { name: 'Electron', role: 'Desktop Kiosk' },
-  { name: 'AWS (SES, S3, SNS)', role: 'Cloud Messaging' },
-  { name: 'Google Distance Matrix', role: 'Geo Routing' },
+const CORE_CAPABILITIES = [
+  { label: 'Runtime & APIs', value: 'Node.js · Express · REST' },
+  { label: 'Data & ORM', value: 'PostgreSQL · MySQL · Drizzle' },
+  { label: 'Frontend', value: 'React · Next.js · TypeScript' },
+  { label: 'Billing & Ledgers', value: 'Stripe · QuickBooks API' },
+  { label: 'Cloud & Async', value: 'AWS SES / S3 / SNS · WebSockets' },
+  { label: 'Desktop & Edge', value: 'Electron · SQLite Offline Sync' },
 ];
 
 export const TechStrip: React.FC = () => {
   return (
-    <div className="border-y border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-900/30 backdrop-blur-sm py-8 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="none" delayMs={50}>
-          <div className="text-center mb-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 font-semibold">
-              Core Engineering Stack & Integrations
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-            {CORE_STACK.map(tech => (
-              <div
-                key={tech.name}
-                className="flex flex-col items-center justify-center p-3.5 rounded-xl border border-zinc-200 bg-white hover:border-zinc-300 shadow-sm dark:border-zinc-800/60 dark:bg-zinc-950/40 dark:hover:bg-zinc-900/80 dark:hover:border-zinc-700 dark:shadow-none transition-all text-center"
-              >
-                <span className="text-sm font-bold text-zinc-900 dark:text-zinc-200">
-                  {tech.name}
-                </span>
-                <span className="text-[11px] font-mono text-zinc-500 mt-0.5">
-                  {tech.role}
-                </span>
+    <section
+      aria-label="Core technical capabilities"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/45"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
+          {CORE_CAPABILITIES.map((item) => (
+            <div key={item.label} className="py-4 px-3 first:pl-0 last:pr-0 text-left">
+              <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                {item.label}
               </div>
-            ))}
-          </div>
-        </ScrollReveal>
+              <div className="text-xs font-medium text-[var(--text-primary)] mt-1">
+                {item.value}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

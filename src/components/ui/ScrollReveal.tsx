@@ -35,8 +35,8 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -24px 0px',
       }
     );
 
@@ -55,22 +55,22 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   }
 
   const directionOffsets = {
-    up: 'translate-y-8',
-    down: '-translate-y-8',
-    left: 'translate-x-8',
-    right: '-translate-x-8',
+    up: 'translate-y-4',
+    down: '-translate-y-4',
+    left: 'translate-x-4',
+    right: '-translate-x-4',
     none: '',
   };
 
   return (
     <div
       ref={domRef}
-      style={{ transitionDelay: `${delayMs}ms` }}
+      style={{ transitionDelay: `${Math.min(delayMs, 240)}ms` }}
       className={cn(
-        'transition-all duration-700 ease-out will-change-transform',
+        'transition-[opacity,transform] duration-500 ease-out',
         isVisible
-          ? 'opacity-100 translate-x-0 translate-y-0 scale-100'
-          : `opacity-0 ${directionOffsets[direction]} scale-[0.98]`,
+          ? 'opacity-100 translate-x-0 translate-y-0'
+          : `opacity-0 ${directionOffsets[direction]}`,
         className
       )}
     >

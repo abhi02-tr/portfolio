@@ -42,6 +42,8 @@ export interface ExperienceItem {
   company: string;
   role: string;
   period: string;
+  startDate: string; // YYYY-MM
+  endDate?: string;  // YYYY-MM (omit if current)
   location: string;
   employmentType: 'Full-time' | 'Freelance' | 'Contract';
   description: string;

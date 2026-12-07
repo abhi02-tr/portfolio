@@ -26,19 +26,24 @@ export const Button: React.FC<ButtonProps> = ({
   className,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2';
+  const baseStyles =
+    'inline-flex items-center justify-center font-medium transition-colors duration-150 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]';
 
   const variantStyles = {
-    primary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 border border-indigo-500 active:scale-[0.98]',
-    secondary: 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900 border border-zinc-200 shadow-sm active:scale-[0.98] dark:bg-zinc-800/90 dark:hover:bg-zinc-700 dark:text-zinc-100 dark:border-zinc-700/80',
-    outline: 'bg-transparent hover:bg-zinc-100 text-zinc-700 hover:text-zinc-900 border border-zinc-300 active:scale-[0.98] dark:text-zinc-300 dark:border-zinc-700 dark:hover:bg-zinc-800/60 dark:hover:text-white',
-    ghost: 'bg-transparent hover:bg-zinc-100 text-zinc-600 hover:text-zinc-900 active:scale-[0.98] dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/50',
+    primary:
+      'bg-[var(--text-primary)] text-[var(--bg-primary)] hover:bg-[var(--accent)] hover:text-white border border-transparent',
+    secondary:
+      'bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] border border-[var(--border-subtle)]',
+    outline:
+      'bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)]',
+    ghost:
+      'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] border border-transparent',
   };
 
   const sizeStyles = {
-    sm: 'text-xs px-3 py-1.5 rounded-lg gap-1.5',
-    md: 'text-sm px-4 py-2.5 rounded-xl gap-2',
-    lg: 'text-base px-6 py-3.5 rounded-xl gap-2.5 font-semibold',
+    sm: 'text-xs px-3 py-1.5 min-h-8 rounded-md gap-1.5',
+    md: 'text-sm px-4 py-2 min-h-10 rounded-md gap-2',
+    lg: 'text-sm px-5 py-2.5 min-h-11 rounded-md gap-2 font-semibold',
   };
 
   const combinedClasses = cn(

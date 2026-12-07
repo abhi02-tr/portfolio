@@ -9,10 +9,16 @@ export interface PageContainerProps {
 
 export const PageContainer: React.FC<PageContainerProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-zinc-900 dark:bg-[#090a0f] dark:text-zinc-100 selection:bg-indigo-500/20 dark:selection:bg-indigo-500/30 selection:text-indigo-600 dark:selection:text-indigo-300 transition-colors duration-250">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-3 focus:py-2 focus:bg-[var(--bg-card)] focus:text-[var(--text-primary)] focus:border focus:border-[var(--border-strong)] focus:text-xs focus:font-mono"
+      >
+        Skip to main content
+      </a>
       <ScrollProgressBar />
       <SiteHeader />
-      <main className="flex-grow pt-20">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-16 outline-none">
         {children}
       </main>
       <SiteFooter />

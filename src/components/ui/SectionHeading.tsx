@@ -21,20 +21,24 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   return (
     <div
       className={cn(
-        'mb-12 md:mb-16',
-        align === 'center' ? 'text-center mx-auto max-w-3xl' : 'max-w-4xl',
+        'mb-10 md:mb-12 pb-6 border-b border-[var(--border-subtle)]',
+        align === 'center' ? 'text-center mx-auto max-w-3xl' : 'w-full',
         className
       )}
     >
-      <div className={cn('flex flex-wrap items-center gap-4 justify-between', align === 'center' && 'justify-center')}>
-        <div>
+      <div
+        className={cn(
+          'flex flex-wrap items-end gap-4 justify-between',
+          align === 'center' && 'justify-center flex-col items-center'
+        )}
+      >
+        <div className="max-w-3xl">
           {tag && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 dark:bg-indigo-500/10 dark:border-indigo-500/20 dark:text-indigo-400 text-xs font-mono tracking-wider uppercase font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+            <div className="text-[11px] font-mono tracking-[0.14em] uppercase text-[var(--accent)] mb-2.5">
               {tag}
             </div>
           )}
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+          <h2 className="text-[clamp(1.75rem,1.25rem+2vw,2.65rem)] font-semibold tracking-tight text-[var(--text-primary)] leading-[1.15]">
             {title}
           </h2>
         </div>
@@ -42,7 +46,12 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       </div>
 
       {subtitle && (
-        <p className="mt-4 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+        <p
+          className={cn(
+            'mt-3.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-[65ch]',
+            align === 'center' && 'mx-auto'
+          )}
+        >
           {subtitle}
         </p>
       )}

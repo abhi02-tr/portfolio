@@ -26,7 +26,7 @@ export const socialLinks = [
   },
   {
     name: 'Email',
-    url: 'mailto:trivediabhi1812@gmail.com?subject=Inquiry%20regarding%20Software%20Engineering%20Role',
+    url: 'mailto:abhi02.trivedi@gmail.com?subject=Inquiry%20regarding%20Software%20Engineering%20Role',
     icon: 'mail',
   }
 ];

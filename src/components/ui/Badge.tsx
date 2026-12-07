@@ -17,23 +17,23 @@ export const Badge: React.FC<BadgeProps> = ({
   icon
 }) => {
   const variantStyles = {
-    default: 'bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:border-zinc-700/60',
-    primary: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-400 dark:border-indigo-500/30',
-    success: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30',
-    warning: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30',
-    purple: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-500/15 dark:text-purple-400 dark:border-purple-500/30',
-    outline: 'bg-transparent text-zinc-600 border-zinc-300 dark:text-zinc-400 dark:border-zinc-800',
+    default: 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)]',
+    primary: 'bg-[var(--accent-soft)] text-[var(--accent)] border-transparent',
+    success: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',
+    warning: 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20',
+    purple: 'bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)]',
+    outline: 'bg-transparent text-[var(--text-secondary)] border-[var(--border-subtle)]',
   };
 
   const sizeStyles = {
-    sm: 'text-xs px-2.5 py-0.5 rounded-full font-medium tracking-wide',
-    md: 'text-sm px-3 py-1 rounded-full font-medium tracking-wide',
+    sm: 'text-[11px] font-mono px-2 py-0.5 rounded',
+    md: 'text-xs font-mono px-2.5 py-1 rounded',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 border transition-colors',
+        'inline-flex items-center gap-1.5 border leading-tight',
         variantStyles[variant],
         sizeStyles[size],
         className

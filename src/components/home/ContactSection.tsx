@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Copy, Check, ArrowRight } from 'lucide-react';
+import { Mail, Copy, Check, ArrowUpRight, FileDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../ui/Icons';
 import { profileData } from '../../data/profile';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -19,96 +19,94 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section id="contact" className="py-16 md:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up">
           <SectionHeading
-            align="center"
-            tag="Let's Connect"
+            tag="07 / Contact"
             title="Start a Conversation"
-            subtitle="Whether you have an engineering role, a SaaS product in development, an operational workflow integration, or simply want to connect."
+            subtitle="Open to backend or full-stack engineering roles, SaaS product builds, and technical collaborations."
           />
         </ScrollReveal>
 
-        <ScrollReveal direction="up" delayMs={100}>
-          <div className="p-8 sm:p-12 rounded-3xl border border-zinc-200 bg-white/90 shadow-xl dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-2xl backdrop-blur-md transition-colors">
-            {/* Email Display Card */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800/80 dark:bg-zinc-950/80 transition-colors">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 dark:bg-indigo-500/10 dark:border-indigo-500/20 dark:text-indigo-400 flex items-center justify-center">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div className="text-left">
-                  <div className="text-xs font-mono text-zinc-500">
-                    Primary Direct Email
-                  </div>
-                  <div className="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white font-mono">
-                    {profileData.email}
-                  </div>
-                </div>
+        <ScrollReveal direction="up" delayMs={60}>
+          <div className="border border-[var(--border-subtle)] bg-[var(--bg-card)] rounded-lg p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-left">
+            <div className="lg:col-span-7 space-y-2">
+              <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                Direct Email
               </div>
-
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono border border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:hover:bg-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer shadow-sm dark:shadow-none"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-600 dark:text-emerald-400 font-medium">Copied to Clipboard!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-
-                <Button
-                  href={`mailto:${profileData.email}?subject=Full-Stack%20Engineering%20Discussion`}
-                  variant="primary"
-                  size="sm"
-                  rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
-                >
-                  Compose
-                </Button>
+              <div className="text-lg sm:text-2xl font-mono font-medium text-[var(--text-primary)] break-all">
+                {profileData.email}
               </div>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                Based in {profileData.location}. Usually respond within a day.
+              </p>
             </div>
 
-            {/* Social Channels */}
-            <div className="mt-8 pt-8 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-wrap items-center justify-center gap-4">
+            <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-2.5">
+              <Button
+                type="button"
+                onClick={handleCopyEmail}
+                variant="outline"
+                size="md"
+                leftIcon={
+                  copied ? (
+                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )
+                }
+              >
+                {copied ? 'Copied' : 'Copy Email'}
+              </Button>
+
+              <Button
+                href={`mailto:${profileData.email}?subject=Engineering%20Conversation`}
+                variant="primary"
+                size="md"
+                leftIcon={<Mail className="w-4 h-4" />}
+              >
+                Send Email
+              </Button>
+            </div>
+
+            <div className="lg:col-span-12 pt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3">
               <Button
                 href={profileData.githubUrl}
                 isExternal
-                variant="outline"
-                size="md"
+                variant="ghost"
+                size="sm"
                 leftIcon={<GithubIcon className="w-4 h-4" />}
+                rightIcon={<ArrowUpRight className="w-3.5 h-3.5" />}
               >
-                GitHub Profile
+                GitHub
               </Button>
 
               {profileData.linkedinUrl && (
                 <Button
                   href={profileData.linkedinUrl}
                   isExternal
-                  variant="outline"
-                  size="md"
-                  leftIcon={<LinkedinIcon className="w-4 h-4 text-blue-500" />}
+                  variant="ghost"
+                  size="sm"
+                  leftIcon={<LinkedinIcon className="w-4 h-4" />}
+                  rightIcon={<ArrowUpRight className="w-3.5 h-3.5" />}
                 >
                   LinkedIn
                 </Button>
               )}
-            </div>
 
-            <p className="mt-6 text-xs font-mono text-zinc-500">
-              Based in Surat, Gujarat, India · Open to remote opportunities & contract engagements
-            </p>
+              {profileData.resumeAvailable && (
+                <Button
+                  href={profileData.resumeUrl}
+                  download="Abhi_Trivedi_Resume.pdf"
+                  variant="ghost"
+                  size="sm"
+                  leftIcon={<FileDown className="w-4 h-4" />}
+                >
+                  Download Resume
+                </Button>
+              )}
+            </div>
           </div>
         </ScrollReveal>
       </div>

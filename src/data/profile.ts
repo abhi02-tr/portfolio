@@ -11,7 +11,7 @@ export const profileData: ProfileInfo = {
     "I focus on writing clean, modular code that prioritizes data integrity, architectural reliability, and seamless user experiences across SaaS, workforce, and business operations."
   ],
   location: 'Surat, Gujarat, India',
-  email: 'trivediabhi1812@gmail.com',
+  email: 'abhi02.trivedi@gmail.com',
   githubUrl: 'https://github.com/abhi02-tr',
   githubUsername: 'abhi02-tr',
   linkedinUrl: 'https://www.linkedin.com/in/abhi-trivedi-232066217',

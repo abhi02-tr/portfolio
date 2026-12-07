@@ -2,59 +2,64 @@ import type { ExperienceItem } from '../types';
 
 export const experienceData: ExperienceItem[] = [
   {
-    id: 'crest-skillserve',
-    company: 'Crest / Crest Skillserve',
-    role: 'Software Engineer',
-    period: 'Dec 2023 — Present',
-    location: 'Surat, Gujarat, India',
+    id: 'occubit-solutions',
+    company: 'Occubit Solutions',
+    role: 'Senior Software Engineer',
+    period: 'Aug 2026 — Present',
+    startDate: '2026-08',
+    location: 'Surat, India',
     employmentType: 'Full-time',
-    description: 'Leading backend architecture and full-stack feature development across high-traffic SaaS systems, internal enterprise operations, and synchronization infrastructures.',
+    description:
+      'Building scalable product features, maintaining REST APIs, leading code reviews, and improving release stability with automated testing.',
     highlights: [
-      'Architected and implemented enterprise Claim Management portals supporting Adjusters, Contractors, and Clients with role-based security.',
-      'Constructed two-way QuickBooks accounting synchronization for invoices and chart of accounts, alongside Amazon QuickSight executive reporting pipelines.',
-      'Integrated Google Maps & Distance Matrix API for dynamic field inspector route clustering and travel time minimization.',
-      'Developed inbound email processing workflows leveraging AWS SES, S3 document storage, and SNS asynchronous triggers.',
-      'Engineered desktop-to-cloud bidirectional data synchronization for Electron retail kiosks with offline event buffering and usage-based Stripe payment integrations.',
-      'Maintained and extended enterprise Time Management System (TMS) timesheets and HRMS employee probation & training modules.'
+      'Develop scalable software features using modern programming languages and frameworks.',
+      'Build and maintain REST APIs supporting reliable system integration.',
+      'Review code for quality, maintainability, and adherence to engineering standards.',
+      'Implement automated tests to improve release stability and defect detection.',
     ],
     technologies: [
       'Node.js',
+      'TypeScript',
       'React.js',
-      'Supabase',
-      'Drizzle ORM',
+      'PostgreSQL',
+      'REST APIs',
+      'Automated Testing',
+    ],
+  },
+  {
+    id: 'crest-skillserve',
+    company: 'CREST Skillserve',
+    role: 'Software Engineer',
+    period: 'Dec 2023 — Aug 2026',
+    startDate: '2023-12',
+    endDate: '2026-08',
+    location: 'Surat, India',
+    employmentType: 'Full-time',
+    description:
+      'Designed and developed backend services, multi-portal SaaS workflows, offline-first POS synchronization, and third-party financial and cloud integrations.',
+    highlights: [
+      'Designed and developed backend services using Node.js, Express.js, Sequelize/Drizzle ORM, and PostgreSQL/MySQL, with a focus on scalability and performance.',
+      'Built TMS and HRMS modules for attendance tracking, performance reviews, probation workflows, training management, and Google Calendar API integration.',
+      'Developed offline-first kiosk and POS synchronization between Electron devices and the web backend, including Stripe usage-based billing and analytics dashboards.',
+      'Implemented role-based access control and multi-portal workflows for a claims and contractor management system.',
+      'Integrated QuickBooks for financial synchronization, Google Distance Matrix for route optimization, and AWS SES, S3, and SNS for inbound email processing.',
+      'Developed reporting features using Amazon QuickSight and photo walkthrough documentation modules.',
+      'Collaborated with product and cross-functional teams on requirements, sprint planning, testing, and production deployments.',
+    ],
+    technologies: [
+      'Node.js',
+      'Express.js',
       'PostgreSQL',
       'MySQL',
+      'Supabase',
+      'Drizzle ORM',
       'Sequelize',
       'Stripe API',
       'QuickBooks API',
       'AWS (SES, S3, SNS)',
       'Google Maps API',
-      'Electron'
-    ]
-  },
-  {
-    id: 'occubit-solutions',
-    company: 'Occubit Solutions',
-    role: 'Freelance Software Developer',
-    period: 'May 2022 — Dec 2023',
-    location: 'Surat, Gujarat, India',
-    employmentType: 'Freelance',
-    description: 'Delivered client-tailored full-stack web solutions, custom backend APIs, and responsive frontends for emerging businesses and independent founders.',
-    highlights: [
-      'Designed and deployed custom RESTful backend endpoints in Node.js and Express with comprehensive validation and error handling.',
-      'Built dynamic, responsive web interfaces using modern JavaScript, React, and CSS frameworks.',
-      'Modeled relational database schemas in MySQL and PostgreSQL, optimizing queries and indexing strategies for product catalogs and user accounts.',
-      'Conducted end-to-end testing, bug diagnosis, and deployment support for production client deliveries.'
+      'Amazon QuickSight',
+      'Electron',
     ],
-    technologies: [
-      'JavaScript',
-      'Node.js',
-      'Express.js',
-      'React.js',
-      'MySQL',
-      'PostgreSQL',
-      'REST APIs',
-      'HTML5/CSS3'
-    ]
-  }
+  },
 ];
