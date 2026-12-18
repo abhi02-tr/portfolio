@@ -3,6 +3,7 @@ import { useSearchParams, useLocation } from 'react-router-dom';
 import { HeroSection } from '../components/home/HeroSection';
 import { TechStrip } from '../components/home/TechStrip';
 import { FeaturedProjects } from '../components/home/FeaturedProjects';
+import { BizzPocketThemesSection } from '../components/home/BizzPocketThemesSection';
 import { ArchitectureInspector } from '../components/home/ArchitectureInspector';
 import { ExperienceTimeline } from '../components/home/ExperienceTimeline';
 import { SkillsSection } from '../components/home/SkillsSection';
@@ -40,6 +41,7 @@ export const HomePage: React.FC = () => {
       <HeroSection />
       <TechStrip />
       <FeaturedProjects />
+      <BizzPocketThemesSection />
       <ArchitectureInspector />
       <ExperienceTimeline />
       <SkillsSection />

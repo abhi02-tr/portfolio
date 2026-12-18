@@ -12,12 +12,14 @@ export const projectsData: PortfolioProject[] = [
     technologies: ['Node.js', 'React.js', 'PostgreSQL', 'Express.js', 'REST APIs', 'JWT Authentication', 'Tailwind CSS'],
     features: [
       'Multi-tenant merchant storefront creation and custom domain handling',
+      '11 modular storefront themes (Atelier, Street Wear, Lavanya, Meridian, Satvaveda, and more) driven by overridable design tokens',
       'Catalog management with SKU-level inventory tracking and bulk pricing updates',
       'Role-based merchant admin dashboard with order lifecycle management',
       'Secure checkout flows and transactional data integrity via PostgreSQL',
       'Robust REST API endpoints supporting fast data queries and mobile responsiveness'
     ],
     engineeringHighlights: [
+      'Built a multi-vertical theme system enforcing strict bundle budgets (50KB JS / 20–28KB CSS) and token-driven merchant customization.',
       'Engineered structured relational schemas in PostgreSQL supporting multi-merchant isolation.',
       'Developed optimized API response structures with indexing to maintain fast page load times under high catalog volume.',
       'Designed admin panel workflows for merchant operations, reducing manual onboarding friction.'

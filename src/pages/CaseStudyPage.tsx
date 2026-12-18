@@ -1,16 +1,18 @@
 import { useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Lock } from 'lucide-react';
 import { GithubIcon } from '../components/ui/Icons';
 import { projectsData } from '../data/projects';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
+import { ThemePreviewShowcase } from '../components/projects/ThemePreviewShowcase';
 import { setPageMeta } from '../lib/seo';
 import { runViewTransition } from '../lib/utils';
 
 export const CaseStudyPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const currentIndex = projectsData.findIndex((p) => p.slug === slug);
   const project = projectsData[currentIndex];
@@ -18,9 +20,15 @@ export const CaseStudyPage: React.FC = () => {
   useEffect(() => {
     if (project) {
       setPageMeta(`${project.title} — Case Study`, project.shortDescription);
-      window.scrollTo(0, 0);
+      if (location.hash === '#themes') {
+        window.setTimeout(() => {
+          document.getElementById('themes')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else {
+        window.scrollTo(0, 0);
+      }
     }
-  }, [project]);
+  }, [project, location.hash]);
 
   if (!project) {
     return (
@@ -135,6 +143,8 @@ export const CaseStudyPage: React.FC = () => {
               {project.overview}
             </p>
           </section>
+
+          {project.slug === 'bizzpocket' && <ThemePreviewShowcase />}
 
           <section className="space-y-3">
             <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--accent)]">

@@ -111,6 +111,19 @@ export const FeaturedProjects: React.FC = () => {
                   </Button>
 
                   <div className="flex items-center gap-3 text-xs font-mono">
+                    {project.slug === 'bizzpocket' && (
+                      <a
+                        href="/projects/bizzpocket#themes"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          runViewTransition(() => navigate('/projects/bizzpocket#themes'));
+                        }}
+                        className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+                      >
+                        <span>11 Themes</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </a>
+                    )}
                     {project.links.live && (
                       <a
                         href={project.links.live}
